@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout | Moksh Studio</title>
+  <meta name="description" content="Secure checkout: pay with UPI, cards or netbanking, or choose Cash on Delivery." />
+  <meta property="og:title" content="Checkout | Moksh Studio" />
+  <meta property="og:description" content="Secure checkout: pay with UPI, cards or netbanking, or choose Cash on Delivery." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://unmadesolutions-cell.github.io/moksh-studio/checkout.html" />
+  <meta property="og:image" content="https://unmadesolutions-cell.github.io/moksh-studio/images/hero-1.jpg" />
+  <meta name="theme-color" content="#0e0a0b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0a0b'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' fill='%23c9a45f' text-anchor='middle'%3Em%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <script>(function(h){h.classList.add("js");try{var s=sessionStorage,r=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r&&h.hasAttribute("data-pre")&&!s.getItem("moksh_seen"))h.classList.add("is-pre");if(!r&&s.getItem("moksh_tx"))h.classList.add("is-tx")}catch(e){}setTimeout(function(){if(!window.MOKSH){h.classList.add("no-motion");h.classList.remove("is-pre","is-tx")}},4000)})(document.documentElement)</script>
+</head>
+<body data-page="checkout">
+<main class="wrap" id="coWrap">
+  <header class="ph compact"><span class="eyebrow">Secure checkout</span><h1>Almost <em>yours.</em></h1></header>
+  <form class="co" id="coForm" novalidate>
+    <div>
+      <h2>Contact</h2>
+      <div class="co-grid">
+        <div class="f"><label for="name">Full name</label><input id="name" name="name" required autocomplete="name"></div>
+        <div class="f"><label for="phone">Mobile (WhatsApp)</label><input id="phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></div>
+        <div class="f full"><label for="email">Email <span style="text-transform:none;letter-spacing:0">(for your receipt)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <h2>Delivery address</h2>
+      <div class="co-grid">
+        <div class="f full"><label for="address1">House / flat, building, street</label><input id="address1" name="address1" required autocomplete="address-line1"></div>
+        <div class="f full"><label for="address2">Area, landmark (optional)</label><input id="address2" name="address2" autocomplete="address-line2"></div>
+        <div class="f"><label for="city">City</label><input id="city" name="city" required autocomplete="address-level2"></div>
+        <div class="f"><label for="pincode">PIN code</label><input id="pincode" name="pincode" required pattern="[1-9][0-9]{5}" inputmode="numeric" autocomplete="postal-code"></div>
+        <div class="f full"><label for="state">State</label><select id="state" name="state" required autocomplete="address-level1"><option>Andaman and Nicobar Islands</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chandigarh</option><option>Chhattisgarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jammu and Kashmir</option><option>Jharkhand</option><option selected>Karnataka</option><option>Kerala</option><option>Ladakh</option><option>Lakshadweep</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Puducherry</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option></select></div>
+        <div class="f full"><label for="notes">Order notes (optional)</label><textarea id="notes" name="notes" rows="2" placeholder="Event date, delivery instructions…"></textarea></div>
+      </div>
+      <h2>Payment</h2>
+      <div id="payOpts"></div>
+      <button type="submit" class="btn block" id="placeBtn" style="margin-top:24px">Place order</button>
+      <p class="secure-line"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Online payments are processed securely by Razorpay. We never see your card details.</p>
+      <p class="muted sm" style="text-align:center">By placing your order you agree to our <a class="link" href="policies.html#terms">Terms</a> and <a class="link" href="policies.html#returns">Return policy</a>.</p>
+    </div>
+    <aside class="co-side" id="coSummary"></aside>
+  </form>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

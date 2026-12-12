@@ -153,6 +153,12 @@
   const catName = id => (S.catalog.categories.find(c => c.id === id) || {}).name || "No category";
   const priceText = p => p.price ? inr(p.price) : "Price on request";
   const trailer = () => (S.who ? `Edited by ${S.who} in Moksh admin` : "Edited in Moksh admin");
+  // Commits carry the account's private GitHub address, never its real email: the repository is public
+  async function author() {
+    if (!S.user || !S.user.login) S.user = await gh.get("/user");
+    const u = S.user, name = String(S.who || u.name || u.login).replace(/[<>\r\n]/g, "").trim();
+    return { name: name || u.login, email: `${u.id ? u.id + "+" : ""}${u.login}@users.noreply.github.com` };
+  }
   const isAdminCommit = msg => /\bin Moksh admin\s*$/m.test(msg || "");
 
   async function headSha() { return (await gh.get(gh.r(`/git/ref/heads/${BRANCH}`))).object.sha; }
@@ -196,7 +202,7 @@
         for (const p of gone) tree.push({ path: p, mode: "100644", type: "blob", sha: null });
         if (!tree.length) { Object.assign(S, { head, settings: draft.settings, catalog: draft.catalog, remote: fresh.text }); status("idle"); return { changed: false }; }
         const t = await gh.post(gh.r("/git/trees"), { base_tree: base.tree.sha, tree });
-        const c = await gh.post(gh.r("/git/commits"), { message: `${message}\n\n${trailer()}`, tree: t.sha, parents: [head] });
+        const c = await gh.post(gh.r("/git/commits"), { message: `${message}\n\n${trailer()}`, tree: t.sha, parents: [head], author: await author() });
         try { await gh.patch(gh.r(`/git/refs/heads/${BRANCH}`), { sha: c.sha, force: false }); }
         catch (e) { if ((e.status === 422 || e.status === 409) && attempt < 4) { await sleep(600 * attempt); continue; } throw e; }
         Object.assign(S, { head: c.sha, settings: draft.settings, catalog: draft.catalog, remote: { settings: st, catalog: ct }, lastPublish: Date.now() });
@@ -1368,7 +1374,7 @@
           if (head !== c.sha) throw new Error("Something else was published since. Open Activity again and try once more.");
           const cur = await gh.get(gh.r(`/git/commits/${c.sha}`));
           const parent = await gh.get(gh.r(`/git/commits/${cur.parents[0].sha}`));
-          const nc = await gh.post(gh.r("/git/commits"), { message: `Undo: ${title.replace(/^Undo: /, "")}\n\n${trailer()}`, tree: parent.tree.sha, parents: [c.sha] });
+          const nc = await gh.post(gh.r("/git/commits"), { message: `Undo: ${title.replace(/^Undo: /, "")}\n\n${trailer()}`, tree: parent.tree.sha, parents: [c.sha], author: await author() });
           await gh.patch(gh.r(`/git/refs/heads/${BRANCH}`), { sha: nc.sha, force: false });
           S.lastPublish = Date.now();
           await loadAll();

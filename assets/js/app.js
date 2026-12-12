@@ -1,15 +1,34 @@
 /* =====================================================================
    MOKSH STUDIO · storefront v3
    Layout, motion, cart, checkout (Razorpay + COD) and page controllers.
-   Static site, no server needed. Settings: config.js · Catalogue: products.js
+   Static site, no server needed. Content lives in data/settings.json and
+   data/catalog.json, which the studio team edits in the admin panel (admin/).
    ===================================================================== */
-(() => {
-  const C = window.CONFIG, P = window.PRODUCTS, CATS = window.CATEGORIES;
+(async () => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------------- Data: started in <head>, fetched here if that didn't run ---------------- */
+  const loadData = () => Promise.all(["data/settings.json", "data/catalog.json"].map(u =>
+    fetch(u, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(`${u}: ${r.status}`); return r.json(); })));
+  let C, ALL, CATS;
+  try {
+    let data;
+    try { data = await (window.MOKSH_DATA || loadData()); } catch { data = await loadData(); }
+    C = data[0]; ALL = Array.isArray(data[1].products) ? data[1].products : []; CATS = Array.isArray(data[1].categories) ? data[1].categories : [];
+  } catch (err) {
+    console.error("Moksh Studio: couldn't load the site content.", err);
+    const h = document.documentElement; h.classList.remove("is-pre", "is-tx"); h.classList.add("no-motion");
+    (document.querySelector("main") || document.body).innerHTML = `<div class="wrap empty-page"><span class="eyebrow">Connection problem</span><h1>We couldn't load the studio</h1><p class="muted">Please check your connection and refresh the page.</p><a class="btn" href="${esc(location.href)}">Refresh</a></div>`;
+    return;
+  }
+  const P = ALL.filter(p => p.status !== "hidden");
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
-  const byId = id => P.find(p => p.id === id);
+  const byId = id => ALL.find(p => p.id === id);
+  const liveById = id => P.find(p => p.id === id);
+  // Answers may hold links written as [text](page.html#part) or [text](https://…)
+  const rich = s => esc(s).replace(/\[([^\]]+)\]\(((?:https?:\/\/|[\w-]+\.html)[^\s)]*)\)/g, (m, t, h) => `<a class="link" href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`);
   const priceHTML = p => p.price ? `${inr(p.price)}${p.mrp ? ` <s>${inr(p.mrp)}</s> <em>${Math.round((1 - p.price / p.mrp) * 100)}% off</em>` : ""}` : `<span class="por">Price on request</span>`;
   const catName = id => (CATS.find(c => c.id === id) || {}).name || "";
   const wa = text => `https://wa.me/${C.brand.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -18,7 +37,7 @@
   const root = document.documentElement, body = document.body, page = body.dataset.page;
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const WORD = C.brand.wordmark || "mōkṣh";
+  const WORD = esc(C.brand.wordmark || "mōkṣh");
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const pad2 = n => String(n).padStart(2, "0");
   const debounce = (fn, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
@@ -70,8 +89,8 @@
     const ann = String(C.announcement || "").split("·").map(s => s.trim()).filter(Boolean);
     const annSet = Array(3).fill(ann).flat().map(t => `<span>${esc(t)}</span>`).join("");
     const here = location.pathname.split("/").pop() + location.search;
-    const nav = [["shop.html", "Shop"], ["shop.html?cat=gown", "Gowns"], ["shop.html?cat=lehenga", "Lehengas"], ["custom.html", "Bespoke"]];
-    const menuLinks = [["shop.html", "Shop all"], ...CATS.map(c => [`shop.html?cat=${c.id}`, c.name]), ["custom.html", "Bespoke orders"], ["index.html#visit", "Visit the studio"]];
+    const nav = [["shop.html", "Shop"], ...CATS.slice(0, 2).map(c => [`shop.html?cat=${encodeURIComponent(c.id)}`, c.short || c.name]), ["custom.html", "Bespoke"]];
+    const menuLinks = [["shop.html", "Shop all"], ...CATS.map(c => [`shop.html?cat=${encodeURIComponent(c.id)}`, c.name]), ["custom.html", "Bespoke orders"], ["index.html#visit", "Visit the studio"]];
     const hi = "Hi Moksh Studio!";
     body.insertAdjacentHTML("afterbegin", `
       <a class="skip" href="#${mainEl ? mainEl.id : "main"}">Skip to content</a>
@@ -82,7 +101,7 @@
         <div class="hdr-bar"><div class="wrap hdr-in">
           <div class="hdr-l">
             <button class="menu-btn" id="openMenu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-            <nav class="hdr-nav" aria-label="Primary">${nav.map(([h, t]) => `<a href="${h}"${h === here ? ' class="on" aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+            <nav class="hdr-nav" aria-label="Primary">${nav.map(([h, t]) => `<a href="${esc(h)}"${h === here ? ' class="on" aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</nav>
           </div>
           <a href="index.html" class="logo" aria-label="${esc(C.brand.name)} home"><span class="logo-word">${WORD}</span><span class="logo-sub">Studio · Bengaluru</span></a>
           <div class="hdr-act">
@@ -107,8 +126,6 @@
       <div class="toast" id="toast" role="status" aria-live="polite"></div>`);
 
     const mk = Object.entries(C.marketplaces || {}).filter(([, v]) => v);
-    const rzp = !!C.payments.razorpayKeyId, cod = C.payments.cod.enabled;
-    const pays = [...(rzp ? ["UPI", "VISA", "Mastercard", "RuPay", "Netbanking"] : []), ...(cod ? ["COD"] : [])];
     const cr = C.credit && C.credit.text ? (C.credit.url ? `<a class="credit" href="${esc(C.credit.url)}" target="_blank" rel="noopener">${esc(C.credit.text)}</a>` : `<span class="credit">${esc(C.credit.text)}</span>`) : "";
     body.insertAdjacentHTML("beforeend", `
       <footer class="ftr night">
@@ -122,7 +139,7 @@
               <p>A studio of customisation orders on Commercial Street, Bengaluru. Blouses, sarees, lehengas and gowns, made to your measurements and shipped across India.</p>
               <div class="ftr-social"><a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram">${I.ig}</a><a href="${wa(hi)}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.wa}</a></div>
             </div>
-            <div><h4>Shop</h4>${CATS.map(c => `<a href="shop.html?cat=${c.id}">${esc(c.name)}</a>`).join("")}<a href="custom.html">Bespoke orders</a></div>
+            <div><h4>Shop</h4>${CATS.map(c => `<a href="shop.html?cat=${encodeURIComponent(c.id)}">${esc(c.name)}</a>`).join("")}<a href="custom.html">Bespoke orders</a></div>
             <div><h4>Help</h4><a href="policies.html#shipping">Shipping</a><a href="policies.html#returns">Returns &amp; exchanges</a><a href="policies.html#refunds">Cancellations &amp; refunds</a><a href="custom.html#measure">Measurements</a><a href="index.html#faq">FAQ</a></div>
             <div><h4>Studio</h4><a href="index.html#visit">Visit / location</a><a href="tel:+${esc(C.brand.whatsapp)}">${esc(C.brand.phoneDisplay)}</a>${C.brand.email ? `<a href="mailto:${esc(C.brand.email)}">${esc(C.brand.email)}</a>` : ""}<a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="policies.html#contact">Contact us</a></div>
           </div>
@@ -131,7 +148,6 @@
         <div class="ftr-word" aria-hidden="true">${WORD}</div>
         <div class="wrap ftr-bottom">
           <p>© ${new Date().getFullYear()} ${esc(C.brand.name)} · <a href="policies.html#terms">Terms</a> · <a href="policies.html#privacy">Privacy</a></p>
-          ${pays.length ? `<div class="pay-icons" aria-label="Payment methods">${pays.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
           ${cr}
         </div>
       </footer>
@@ -229,7 +245,7 @@
   /* ---------------- Cart ---------------- */
   const Cart = {
     key: "moksh_cart_v1",
-    items: (() => { try { return JSON.parse(localStorage.getItem("moksh_cart_v1") || "[]"); } catch { return []; } })().filter(i => byId(i.id) && byId(i.id).price),
+    items: (() => { try { return JSON.parse(localStorage.getItem("moksh_cart_v1") || "[]"); } catch { return []; } })().filter(i => liveById(i.id)?.price),
     save() { try { localStorage.setItem(this.key, JSON.stringify(this.items)); } catch { /* storage blocked */ } this.render(); },
     unit(i) { const p = byId(i.id); return p.price + (i.custom && !p.madeToOrder ? C.shipping.customFitFee : 0); },
     add(id, size, custom, qty = 1) {
@@ -398,7 +414,7 @@
   pages.home = () => {
     // Hero: three tilted, endlessly scrolling columns of real pieces
     const cols = [[0, 4, 6, 1], [3, 2, 5, 4], [5, 1, 3, 6]];
-    $("#heroCols").innerHTML = cols.map(c => `<div class="hero-col"><div class="hero-col-track">${[...c, ...c].map(i => `<figure><img src="${imgSrc(P[i % P.length], 0)}" alt="" decoding="async" onerror="this.remove()"></figure>`).join("")}</div></div>`).join("");
+    $("#heroCols").innerHTML = P.length ? cols.map(c => `<div class="hero-col"><div class="hero-col-track">${[...c, ...c].map(i => `<figure><img src="${esc(imgSrc(P[i % P.length], 0))}" alt="" decoding="async" onerror="this.remove()"></figure>`).join("")}</div></div>`).join("") : "";
     const hero = $(".hero"), heroIn = $(".hero-in");
     if (!RM) {
       scenes.push((y, dy, dt, ch) => { if (!ch || y > vh * 1.3) return; heroIn.style.transform = `translate3d(0,${(y * 0.28).toFixed(1)}px,0)`; heroIn.style.opacity = clamp(1 - y / (vh * 0.8)).toFixed(3); });
@@ -420,37 +436,26 @@
       });
     }
 
-    // Manifesto: words light up as you scroll
-    const mt = $(".mani-text");
-    if (mt && !RM) {
-      const walk = node => [...node.childNodes].forEach(ch => {
-        if (ch.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          ch.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (!t.trim()) { frag.append(" "); return; } const s = document.createElement("span"); s.className = "mw"; s.textContent = t; frag.append(s); });
-          ch.replaceWith(frag);
-        } else if (ch.nodeType === 1 && !ch.classList.contains("pill")) walk(ch);
-      });
-      walk(mt);
-      const words = $$(".mw", mt); let top = 0, h = 0, lit = -1;
-      measures.push(() => { const r = mt.getBoundingClientRect(); top = r.top + scrollY; h = r.height; });
-      scenes.push((y, dy, dt, ch) => {
-        if (!ch) return;
-        const n = Math.round(clamp((y + vh * 0.82 - top) / (h + vh * 0.3)) * words.length);
-        if (n === lit) return; lit = n;
-        words.forEach((w, i) => w.classList.toggle("on", i < n));
-      });
-    }
+    // Made at Moksh: one piece from each category, in the order the team sets in the admin
+    const look = [];
+    CATS.forEach(c => { const p = P.find(x => x.cat === c.id); if (p) look.push(p); });
+    P.forEach(p => { if (look.length < 3 && !look.includes(p)) look.push(p); });
+    if (look.length) $("#lookGrid").innerHTML = look.slice(0, 3).map(p => `<a class="look-item" href="product.html?id=${encodeURIComponent(p.id)}" data-cursor="View">
+        <div class="look-media reveal-img"><img src="${esc(imgSrc(p, 0))}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>
+        <div class="look-cap"><span class="card-cat">${esc(catName(p.cat))}</span><h3>${esc(p.name)}</h3><span class="look-more">View the piece ${I.arrow}</span></div>
+      </a>`).join("");
+    else $("#look").hidden = true;
 
     // Collections: typographic list with an image that follows the cursor
     const count = id => P.filter(p => p.cat === id).length;
-    const rows = [...CATS.map(c => ({ href: `shop.html?cat=${c.id}`, name: c.name, meta: c.blurb, count: `${count(c.id)} piece${count(c.id) === 1 ? "" : "s"}`, img: `images/categories/${c.id}.jpg` })),
+    const rows = [...CATS.map(c => ({ href: `shop.html?cat=${encodeURIComponent(c.id)}`, name: c.name, meta: c.blurb, count: `${count(c.id)} piece${count(c.id) === 1 ? "" : "s"}`, img: c.image || `images/categories/${c.id}.jpg` })),
       { href: "custom.html", name: "Bespoke", meta: "Your design, made from any reference photo", count: "Made for you", img: "images/poster-custom.jpg" }];
     const rn = ["i.", "ii.", "iii.", "iv.", "v.", "vi.", "vii."];
     const list = $("#catList");
     list.innerHTML = rows.map((r, i) => `<li class="rv" style="--d:${i}"><a class="cat-row" href="${r.href}" data-i="${i}">
-      <span class="cr-idx">${rn[i] || ""}</span><span class="cr-name">${esc(r.name)}</span><span class="cr-meta">${esc(r.meta)}</span><span class="cr-count">${esc(r.count)}</span><span class="cr-arrow">${I.arrow}</span><span class="cr-thumb"><img src="${r.img}" alt="" loading="lazy"></span></a></li>`).join("");
+      <span class="cr-idx">${rn[i] || ""}</span><span class="cr-name">${esc(r.name)}</span><span class="cr-meta">${esc(r.meta)}</span><span class="cr-count">${esc(r.count)}</span><span class="cr-arrow">${I.arrow}</span><span class="cr-thumb"><img src="${esc(r.img)}" alt="" loading="lazy"></span></a></li>`).join("");
     if (FINE && !RM) {
-      body.insertAdjacentHTML("beforeend", `<div class="cat-float" id="catFloat" aria-hidden="true">${rows.map((r, i) => `<img src="${r.img}" alt="" data-i="${i}">`).join("")}</div>`);
+      body.insertAdjacentHTML("beforeend", `<div class="cat-float" id="catFloat" aria-hidden="true">${rows.map((r, i) => `<img src="${esc(r.img)}" alt="" data-i="${i}">`).join("")}</div>`);
       const fl = $("#catFloat"), imgs = $$("img", fl); let fx = 0, fy = 0, fw = 0, fh = 0, act = false;
       measures.push(() => { fw = fl.offsetWidth; fh = fl.offsetHeight; });
       list.addEventListener("pointerover", e => {
@@ -504,11 +509,20 @@
       [I.truck, "Pan-India shipping", C.shipping.freeAbove ? `Free above ${inr(C.shipping.freeAbove)}` : "Shipped across India"],
     ].map(([ic, b, t]) => `<div class="pr">${ic}<div><b>${b}</b><span>${t}</span></div></div>`).join("");
 
-    // Instagram marquee
-    const posts = C.instagramPosts || [];
-    const tile = (i, dup) => `<a href="${esc(posts[i] || IG)}" target="_blank" rel="noopener" class="ig-tile" data-cursor="Open"${dup ? ' aria-hidden="true" tabindex="-1"' : ""}><img src="images/instagram/${i + 1}.jpg" alt="${dup ? "" : `Instagram post ${i + 1} from ${esc(C.brand.name)}`}" loading="lazy" decoding="async"><span>${I.ig}</span></a>`;
-    $("#igRow").innerHTML = [0, 1, 2, 3, 4, 5].map(i => tile(i)).join("") + [0, 1, 2, 3, 4, 5].map(i => tile(i, true)).join("");
+    // Instagram marquee (posts are { url, image }; plain links are the older format)
+    const posts = (C.instagramPosts || []).map((x, i) => typeof x === "string" ? { url: x, image: `images/instagram/${i + 1}.jpg` } : x).filter(x => x && x.image);
+    const tile = (x, i, dup) => `<a href="${esc(x.url || IG)}" target="_blank" rel="noopener" class="ig-tile" data-cursor="Open"${dup ? ' aria-hidden="true" tabindex="-1"' : ""}><img src="${esc(x.image)}" alt="${dup ? "" : `Instagram post ${i + 1} from ${esc(C.brand.name)}`}" loading="lazy" decoding="async"><span>${I.ig}</span></a>`;
+    $("#igRow").innerHTML = posts.map((x, i) => tile(x, i)).join("") + posts.map((x, i) => tile(x, i, true)).join("");
+    if (!posts.length) $("#instagram").hidden = true;
     const h = $("#igHandle"); h.href = IG; h.textContent = "@" + C.brand.instagram;
+
+    // FAQ, edited in the admin panel (the questions in index.html are the fallback)
+    if (Array.isArray(C.faq)) {
+      const faq = C.faq.filter(f => f && f.q && f.a);
+      if (faq.length) $("#faqList").innerHTML = faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${rich(f.a)}</p></details>`).join("");
+      else $("#faq").hidden = true;
+    }
+    $("#faqWa").href = wa("Hi Moksh Studio! I have a question.");
 
     // Visit the studio
     const s = C.store, q = s.mapQuery || s.address || "";
@@ -559,13 +573,16 @@
 
   /* ---------- Product ---------- */
   pages.product = () => {
-    const p = byId(new URLSearchParams(location.search).get("id"));
+    const q = new URLSearchParams(location.search), qid = q.get("id");
+    // ?preview=1 (from the admin panel) also opens a hidden listing
+    const p = q.has("preview") ? byId(qid) : liveById(qid);
     const root_ = $("#pdp");
     if (!p) { root_.innerHTML = `<div class="wrap empty-page"><span class="eyebrow">Not found</span><h1>We couldn't find that piece</h1><p class="muted">It may have moved. Have a look at the full collection.</p><a class="btn" href="shop.html">${roll("Back to the collection")}</a></div>`; return; }
     document.title = `${p.name} | ${C.brand.name}`;
     const shipTxt = p.madeToOrder || !p.price ? C.shipping.customDispatch : C.shipping.readyDispatch;
     const nShots = shots(p);
     root_.innerHTML = `
+      ${p.status === "hidden" ? `<div class="wrap"><p class="preview-note">Preview of a hidden listing. It isn't shown in the shop until it's set to Live in the admin panel.</p></div>` : ""}
       <div class="wrap crumbs"><a href="index.html">Home</a> / <a href="shop.html?cat=${p.cat}">${esc(catName(p.cat))}</a> / <span>${esc(p.name)}</span></div>
       <div class="wrap pdp">
         <div class="gal rv">
@@ -654,7 +671,7 @@
 
   /* ---------- Custom order builder ---------- */
   pages.custom = () => {
-    const form = $("#builder"), BLOUSEY = ["Saree Blouse", "Bridal Blouse", "Corset / Bodice", "Blouse + Lehenga Set", "Mother–Daughter Set"];
+    const form = $("#builder"), BLOUSEY = ["Saree Blouse", "Bridal Blouse", "Corset / Bodice", "Blouse + Lehenga Set", "Mother-Daughter Set"];
     const notes = $("#bNotes"), budget = $("#bBudget"), out = $("#bBudgetOut");
     const fmtB = () => inr(budget.value) + (budget.value === budget.max ? "+" : "");
     function choices() {
@@ -828,6 +845,9 @@
   }
 
   /* ---------------- Boot ---------------- */
+  // Amounts written into page copy (policies) follow the settings
+  const amounts = { freeAbove: C.shipping.freeAbove, flatFee: C.shipping.flatFee, customFitFee: C.shipping.customFitFee, codFee: C.payments.cod.fee, codMax: C.payments.cod.maxOrderValue };
+  $$("[data-cfg]").forEach(el => { const v = amounts[el.dataset.cfg]; if (typeof v === "number") el.textContent = inr(v); });
   layout();
   Cart.render();
   entrance();

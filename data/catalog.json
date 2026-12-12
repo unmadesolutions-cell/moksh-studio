@@ -1,0 +1,245 @@
+{
+  "categories": [
+    {
+      "id": "gown",
+      "name": "Gowns",
+      "short": "Gowns",
+      "blurb": "Bridal, party & beauty pageant gowns",
+      "image": "images/categories/gown.jpg"
+    },
+    {
+      "id": "lehenga",
+      "name": "Lehengas & Sets",
+      "short": "Lehengas",
+      "blurb": "Lehengas, corset sets & coordinated looks",
+      "image": "images/categories/lehenga.jpg"
+    },
+    {
+      "id": "saree",
+      "name": "Sarees & Blouses",
+      "short": "Sarees",
+      "blurb": "Pre-draped sarees & designer blouses",
+      "image": "images/categories/saree.jpg"
+    }
+  ],
+  "products": [
+    {
+      "id": "teal-off-shoulder-lace-gown",
+      "status": "live",
+      "name": "Teal Off-Shoulder Lace Gown",
+      "cat": "gown",
+      "tag": "New",
+      "price": null,
+      "mrp": null,
+      "desc": "A teal gown with a crossover off-shoulder neckline and lace appliqué that trails from the bodice down the full tulle skirt.",
+      "details": [
+        "Off-shoulder crossover neckline",
+        "Lace appliqué bodice and skirt",
+        "Full, floor-length tulle skirt"
+      ],
+      "fabric": "Tulle with embroidered lace appliqué",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "customFit": true,
+      "madeToOrder": false,
+      "images": [
+        "images/products/teal-off-shoulder-lace-gown-1.jpg"
+      ],
+      "tone": "#1f5a58",
+      "ig": "https://www.instagram.com/p/Dejr0ZPH3bb/"
+    },
+    {
+      "id": "royal-blue-floral-cape-gown",
+      "status": "live",
+      "name": "Royal Blue Floral Cape-Sleeve Gown",
+      "cat": "gown",
+      "tag": "",
+      "price": null,
+      "mrp": null,
+      "desc": "A royal blue tulle gown with sheer flutter cape sleeves, white 3D flowers across the bodice and a satin tie at the waist.",
+      "details": [
+        "Sheer cape sleeves",
+        "3D floral appliqué bodice",
+        "Satin waist tie",
+        "Full tulle skirt"
+      ],
+      "fabric": "Tulle with 3D floral appliqué",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "customFit": true,
+      "madeToOrder": false,
+      "images": [
+        "images/products/royal-blue-floral-cape-gown-1.jpg"
+      ],
+      "tone": "#1f4fa8",
+      "ig": "https://www.instagram.com/p/DeeetPen3wj/"
+    },
+    {
+      "id": "teal-sequin-tiered-ball-gown",
+      "status": "live",
+      "name": "Teal Sequin Tiered Ball Gown",
+      "cat": "gown",
+      "tag": "Party",
+      "price": null,
+      "mrp": null,
+      "desc": "A strapless teal ball gown with a sequinned bodice and peplum over three tiers of tulle. Made for receptions and pageant evenings.",
+      "details": [
+        "Strapless sweetheart bodice",
+        "Sequinned peplum",
+        "Three-tier tulle skirt"
+      ],
+      "fabric": "Sequin bodice with layered tulle",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "customFit": true,
+      "madeToOrder": false,
+      "images": [
+        "images/products/teal-sequin-tiered-ball-gown-1.jpg"
+      ],
+      "tone": "#1d4f63",
+      "ig": "https://www.instagram.com/p/DeTyObqHygH/"
+    },
+    {
+      "id": "ivory-ruffle-drape-lehenga",
+      "status": "live",
+      "name": "Ivory Ruffle-Drape Lehenga Set",
+      "cat": "lehenga",
+      "tag": "Bridal",
+      "price": null,
+      "mrp": null,
+      "desc": "An ivory lehenga set with all-over tonal embroidery, a structured corset-style blouse and a cascading ruffled drape over one shoulder.",
+      "details": [
+        "Corset-style embroidered blouse",
+        "All-over embroidered lehenga",
+        "Attached ruffle drape"
+      ],
+      "fabric": "Thread-embroidered lehenga with ruffled tulle drape",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "customFit": true,
+      "madeToOrder": false,
+      "images": [
+        "images/products/ivory-ruffle-drape-lehenga-1.jpg"
+      ],
+      "tone": "#ece6db",
+      "ig": "https://www.instagram.com/p/DeZVZSSH021/"
+    },
+    {
+      "id": "haldi-yellow-corset-lehenga",
+      "status": "live",
+      "name": "Haldi Yellow Corset Lehenga",
+      "cat": "lehenga",
+      "tag": "Festive",
+      "price": null,
+      "mrp": null,
+      "desc": "A mustard-yellow brocade corset top and lehenga paired with a hot-pink dupatta with zari motifs and a scalloped border. Perfect for haldi and mehendi.",
+      "details": [
+        "Strappy brocade corset top",
+        "Brocade lehenga",
+        "Pink dupatta with zari motifs & scalloped edge"
+      ],
+      "fabric": "Brocade corset & lehenga, embroidered dupatta",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "customFit": true,
+      "madeToOrder": false,
+      "images": [
+        "images/products/haldi-yellow-corset-lehenga-1.jpg"
+      ],
+      "tone": "#d9a521",
+      "ig": "https://www.instagram.com/p/DehTLhFn18r/"
+    },
+    {
+      "id": "orange-lehenga-ivory-blouse",
+      "status": "live",
+      "name": "Orange Lehenga with Ivory Blouse",
+      "cat": "lehenga",
+      "tag": "",
+      "price": null,
+      "mrp": null,
+      "desc": "A bright orange flared lehenga and matching dupatta with silver motifs, paired with a textured ivory square-neck blouse.",
+      "details": [
+        "Square-neck embroidered ivory blouse",
+        "Flared orange lehenga",
+        "Dupatta with silver motifs and border"
+      ],
+      "fabric": "Flowing lehenga, embroidered ivory blouse",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "customFit": true,
+      "madeToOrder": false,
+      "images": [
+        "images/products/orange-lehenga-ivory-blouse-1.jpg"
+      ],
+      "tone": "#d9581f",
+      "ig": "https://www.instagram.com/p/DeWyoyTn9r7/"
+    },
+    {
+      "id": "red-pre-draped-saree-set",
+      "status": "live",
+      "name": "Red Pre-Draped Saree & Embroidered Blouse",
+      "cat": "saree",
+      "tag": "Bestseller",
+      "price": null,
+      "mrp": null,
+      "desc": "A red pre-draped saree with an embroidered scalloped border, paired with a heavily embellished sleeveless blouse with a tasselled hem.",
+      "details": [
+        "Pre-draped: ready to wear in minutes",
+        "Embroidered scalloped border",
+        "Embellished blouse with tassel hem"
+      ],
+      "fabric": "Pre-draped saree with embroidered border; hand-embellished blouse",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "customFit": true,
+      "madeToOrder": false,
+      "images": [
+        "images/products/red-pre-draped-saree-set-1.jpg"
+      ],
+      "tone": "#a3141f",
+      "ig": "https://www.instagram.com/p/Deb8NKKn-3Y/"
+    }
+  ]
+}

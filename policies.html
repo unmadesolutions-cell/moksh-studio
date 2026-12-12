@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/main.css" />
+  <script>window.MOKSH_DATA=Promise.all(["data/settings.json","data/catalog.json"].map(function(u){return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(u+": "+r.status);return r.json()})}));window.MOKSH_DATA.catch(function(){})</script>
   <script>(function(h){h.classList.add("js");try{var s=sessionStorage,r=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r&&h.hasAttribute("data-pre")&&!s.getItem("moksh_seen"))h.classList.add("is-pre");if(!r&&s.getItem("moksh_tx"))h.classList.add("is-tx")}catch(e){}setTimeout(function(){if(!window.MOKSH){h.classList.add("no-motion");h.classList.remove("is-pre","is-tx")}},4000)})(document.documentElement)</script>
 </head>
 <body data-page="policies">
@@ -27,7 +28,7 @@
     <div>
       <section id="shipping"><h2>Shipping policy</h2>
         <p>We ship across India through reputed courier partners. Ready-size pieces are dispatched within 3–5 working days. Made-to-measure and bridal pieces are made to order and dispatched within 10–15 working days after we confirm your measurements. Delivery usually takes a further 3–7 working days, depending on your location.</p>
-        <p>Shipping is free on orders above ₹2,999. A flat fee of ₹99 applies below that. Once your order ships, you'll receive the tracking details on WhatsApp or email.</p></section>
+        <p>Shipping is free on orders above <span data-cfg="freeAbove">₹2,999</span>. A flat fee of <span data-cfg="flatFee">₹99</span> applies below that. Once your order ships, you'll receive the tracking details on WhatsApp or email.</p></section>
       <section id="returns"><h2>Returns &amp; exchanges</h2>
         <p>Ready-size pieces can be exchanged for another size or style within 7 days of delivery. They must be unworn and unwashed, with all tags attached. To request an exchange, WhatsApp us your order number and photos of the piece.</p>
         <p>Made-to-measure, customised and bridal pieces are stitched specifically for you, so they cannot be returned or exchanged. If the fit needs adjusting, we'll alter it free of charge within 7 days of delivery.</p>
@@ -49,8 +50,6 @@
     </div>
   </div>
 </main>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/products.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/js/app.js"></script>
 </body>

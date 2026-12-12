@@ -1,0 +1,99 @@
+{
+  "brand": {
+    "name": "Moksh Studio",
+    "tagline": "Bespoke Fashion Studio · Bengaluru",
+    "instagram": "mokshstudio_blr",
+    "threads": "mokshstudio_blr",
+    "whatsapp": "919035027177",
+    "phoneDisplay": "+91 90350 27177",
+    "email": "",
+    "wordmark": "ṃōkṣḥ"
+  },
+  "announcement": "Visit us at #4 Commercial Street, Bengaluru · Custom orders open · Pan-India shipping",
+  "store": {
+    "address": "#4 Commercial Street, Bengaluru, Karnataka",
+    "area": "Bengaluru, Karnataka",
+    "hours": "",
+    "mapQuery": "4 Commercial Street, Bengaluru"
+  },
+  "payments": {
+    "razorpayKeyId": "",
+    "cod": {
+      "enabled": true,
+      "fee": 49,
+      "maxOrderValue": 10000,
+      "allowForCustomFit": false
+    }
+  },
+  "shipping": {
+    "flatFee": 99,
+    "freeAbove": 2999,
+    "readyDispatch": "Dispatched in 3–5 working days",
+    "customDispatch": "Made to order in 10–15 working days",
+    "customFitFee": 500
+  },
+  "instagramPosts": [
+    {
+      "url": "https://www.instagram.com/p/DfmFufXKszS/",
+      "image": "images/instagram/1.jpg"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dejr0ZPH3bb/",
+      "image": "images/instagram/2.jpg"
+    },
+    {
+      "url": "https://www.instagram.com/p/DehTLhFn18r/",
+      "image": "images/instagram/3.jpg"
+    },
+    {
+      "url": "https://www.instagram.com/p/DeeetPen3wj/",
+      "image": "images/instagram/4.jpg"
+    },
+    {
+      "url": "https://www.instagram.com/p/DeZVZSSH021/",
+      "image": "images/instagram/5.jpg"
+    },
+    {
+      "url": "https://www.instagram.com/p/DeWyoyTn9r7/",
+      "image": "images/instagram/6.jpg"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can you recreate a design from a photo?",
+      "a": "Yes. Recreating designs from reference photos is one of our specialities. Share the picture on WhatsApp or Instagram and we'll talk through fabric, detailing and any changes you'd like."
+    },
+    {
+      "q": "How do I give my measurements if I'm not in Bengaluru?",
+      "a": "After you order, we'll send you a simple measurement guide on WhatsApp. You can also send us a well-fitting blouse or dress to match."
+    },
+    {
+      "q": "Do you offer Cash on Delivery?",
+      "a": "Yes, on ready-size pieces. Made-to-measure pieces are stitched just for you, so they need online payment (UPI, card or netbanking) when you order."
+    },
+    {
+      "q": "How long will my order take?",
+      "a": "Ready sizes are dispatched in 3–5 working days. Made-to-measure and bridal pieces take 10–15 working days, depending on the embroidery. Tell us your event date and we'll plan around it."
+    },
+    {
+      "q": "Can I return or exchange?",
+      "a": "Ready-size pieces can be exchanged within 7 days of delivery, unworn and with tags attached. Made-to-measure pieces can't be returned, but we'll do alterations if the fit needs a tweak. [Read the policy](policies.html#returns)"
+    }
+  ],
+  "marketplaces": {
+    "amazon": "",
+    "flipkart": "",
+    "myntra": "",
+    "meesho": "",
+    "ajio": ""
+  },
+  "orders": {
+    "webhookUrl": "",
+    "prefix": "MS"
+  },
+  "credit": {
+    "text": "Website by Unmade",
+    "url": ""
+  },
+  "demoMode": false
+}

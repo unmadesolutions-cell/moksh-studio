@@ -52,15 +52,15 @@
     lehenga: '<path d="M78 34 Q100 52 122 34 L126 70 Q100 78 74 70 Z"/><path d="M76 92 L46 222 Q100 238 154 222 L124 92 Z"/><path d="M76 92 Q100 98 124 92"/><path d="M52 200 Q100 214 148 200" stroke-dasharray="3 4"/><path d="M90 96 L74 226 M110 96 L126 226 M100 98 L100 230" opacity=".35"/>',
     corset: '<path d="M64 60 Q82 48 100 64 Q118 48 136 60 L132 110 Q128 140 138 186 Q100 198 62 186 Q72 140 68 110 Z"/><path d="M84 66 L82 188 M100 64 L100 192 M116 66 L118 188" opacity=".5"/><path d="M70 120 Q100 128 130 120" opacity=".4"/>',
   };
-  const tone = p => p.tone || "#ece3d3";
+  const tone = p => /^#[0-9a-f]{6}$/i.test(p.tone || "") ? p.tone : "#ece3d3";
   const isDark = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 < 140; };
   const shots = p => Math.max(1, p.images?.length || p.photos || 1);
   const imgSrc = (p, i) => p.images?.[i] || `images/products/${p.id}-${i + 1}.jpg`;
   function media(p, { i = 0, hover = false, eager = false } = {}) {
     return `<div class="media${isDark(tone(p)) ? " dark" : ""}" style="--tone:${tone(p)}">
       <svg class="art" viewBox="0 0 200 260" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${ART[p.cat] || ART.blouse}</g></svg>
-      <img src="${imgSrc(p, i)}" alt="${esc(p.name)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">
-      ${hover && shots(p) > 1 ? `<img class="alt" src="${imgSrc(p, i + 1)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+      <img src="${esc(imgSrc(p, i))}" alt="${esc(p.name)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onerror="this.remove()">
+      ${hover && shots(p) > 1 ? `<img class="alt" src="${esc(imgSrc(p, i + 1))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
     </div>`;
   }
 
@@ -125,7 +125,7 @@
       </aside>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>`);
 
-    const mk = Object.entries(C.marketplaces || {}).filter(([, v]) => v);
+    const mk = Object.entries(C.marketplaces || {}).filter(([, v]) => /^https:\/\//.test(v || ""));
     const cr = C.credit && C.credit.text ? (C.credit.url ? `<a class="credit" href="${esc(C.credit.url)}" target="_blank" rel="noopener">${esc(C.credit.text)}</a>` : `<span class="credit">${esc(C.credit.text)}</span>`) : "";
     body.insertAdjacentHTML("beforeend", `
       <footer class="ftr night">
@@ -537,7 +537,7 @@
       ? `<iframe title="${esc(C.brand.name)} on Google Maps" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-tag"><b>${esc(C.brand.name)}</b>${esc(s.address || s.area)}</div>`
       : `<div class="map-ph"><div>${I.pin}<h3>Bengaluru</h3><p>Message us on WhatsApp for the studio location.</p></div></div>`;
 
-    const mk = Object.entries(C.marketplaces || {}).filter(([, v]) => v);
+    const mk = Object.entries(C.marketplaces || {}).filter(([, v]) => /^https:\/\//.test(v || ""));
     if (mk.length) { $("#mkts").hidden = false; $("#mktLinks").innerHTML = mk.map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${k[0].toUpperCase() + k.slice(1)}</a>`).join(""); }
   };
 
@@ -583,7 +583,7 @@
     const nShots = shots(p);
     root_.innerHTML = `
       ${p.status === "hidden" ? `<div class="wrap"><p class="preview-note">Preview of a hidden listing. It isn't shown in the shop until it's set to Live in the admin panel.</p></div>` : ""}
-      <div class="wrap crumbs"><a href="index.html">Home</a> / <a href="shop.html?cat=${p.cat}">${esc(catName(p.cat))}</a> / <span>${esc(p.name)}</span></div>
+      <div class="wrap crumbs"><a href="index.html">Home</a> / <a href="shop.html?cat=${encodeURIComponent(p.cat)}">${esc(catName(p.cat))}</a> / <span>${esc(p.name)}</span></div>
       <div class="wrap pdp">
         <div class="gal rv">
           <div class="gal-main" id="galMain">${media(p, { eager: true })}</div>
@@ -599,11 +599,11 @@
           ${!p.price ? `<div class="enq" id="mainCta">
             <a class="btn wa block" href="${wa(enquiry(p))}" target="_blank" rel="noopener">${I.wa}${roll("Enquire on WhatsApp")}</a>
             <a class="btn ghost block" href="custom.html">${roll("Customise this design")}</a>
-            ${p.ig ? `<a class="wa-link ink" href="${esc(p.ig)}" target="_blank" rel="noopener">${I.ig} See it on Instagram</a>` : ""}
+            ${/^https:\/\//.test(p.ig || "") ? `<a class="wa-link ink" href="${esc(p.ig)}" target="_blank" rel="noopener">${I.ig} See it on Instagram</a>` : ""}
           </div>` : p.madeToOrder ? `<div class="mto-note">This piece is made to order. Add it to your bag and we'll WhatsApp you to take measurements for each outfit.</div>` : `
           <div class="opt">
             <div class="opt-head"><span>Size</span><a href="custom.html#measure">Size guide</a></div>
-            <div class="sizes" id="sizes">${p.sizes.map(s => `<button type="button" class="size" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+            <div class="sizes" id="sizes">${(p.sizes || []).map(s => `<button type="button" class="size" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
           </div>
           ${p.customFit ? `<label class="mtm"><input type="checkbox" id="mtm"><span><b>Made to measure</b> +${inr(C.shipping.customFitFee)}<br><small>Stitched to your measurements. We'll collect them on WhatsApp after you order.</small></span></label>` : ""}`}
 
@@ -617,12 +617,12 @@
           <ul class="perks">
             <li>${I.check} ${esc(shipTxt)}</li>
             <li>${I.check} ${p.price && C.payments.cod.enabled ? "Cash on Delivery on ready sizes" : "Made to measure in our Commercial Street studio"}</li>
-            <li>${I.check} Free shipping above ${inr(C.shipping.freeAbove)}</li>
+            <li>${I.check} ${C.shipping.freeAbove ? `Free shipping above ${inr(C.shipping.freeAbove)}` : "Free shipping across India"}</li>
           </ul>
 
           <div class="acc">
-            <details open><summary>Details</summary><ul>${(p.details || []).map(d => `<li>${esc(d)}</li>`).join("")}</ul></details>
-            <details><summary>Fabric &amp; care</summary><p>${esc(p.fabric)}. Dry clean only. Store folded in a muslin cloth, away from direct sunlight.</p></details>
+            ${(p.details || []).length ? `<details open><summary>Details</summary><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join("")}</ul></details>` : ""}
+            <details><summary>Fabric &amp; care</summary><p>${p.fabric ? esc(p.fabric) + ". " : ""}Dry clean only. Store folded in a muslin cloth, away from direct sunlight.</p></details>
             <details><summary>Shipping &amp; returns</summary><p>${esc(C.shipping.readyDispatch)} for ready sizes. ${esc(C.shipping.customDispatch)} for made-to-measure. Ready-size pieces can be exchanged within 7 days of delivery, unworn and with tags. Made-to-measure pieces are not returnable. <a class="link" href="policies.html#returns">Full policy</a></p></details>
           </div>
         </div>
